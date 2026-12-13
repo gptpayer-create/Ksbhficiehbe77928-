@@ -1,0 +1,13 @@
+(function(){var R=[{n:"Abhijit Chakladar",c:"#2e7d32",b:"",m:"",w:"a month ago",t:""},{n:"Farhat Hossain",c:"#e91e63",b:"",m:"2 reviews",w:"a month ago",t:"Superb collection"},{n:"Sonu Shaw",c:"#3b5bdb",b:"Local Guide",m:"94 reviews · 47 photos",w:"2 months ago",t:"Large collection of book.nice."},{n:"Rupa Moni",c:"#00897b",b:"Local Guide",m:"152 reviews",w:"3 months ago",t:""},{n:"Saisudha Acharya",c:"#7e57c2",b:"Local Guide",m:"34 reviews",w:"3 months ago",t:""}],
+T=document.getElementById("rtt");
+function el(g,k,x){var e=document.createElement(g);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
+var row=el("div","rt-row"),off=0,drag=false,sx=0,so=0,last=0,resume=0,W=1,V=32,cur="all",built=false,red=matchMedia("(prefers-reduced-motion:reduce)").matches;T.appendChild(row);
+function mk(r){var c=el("div","rt-card"),h=el("div","rt-h"),av=el("span","av",r.n.charAt(0));av.style.background=r.c;var i=el("div","rt-info"),n=el("div","rt-n");n.appendChild(el("strong",null,r.n));if(r.b)n.appendChild(el("span","rt-lg",r.b));i.appendChild(n);i.appendChild(el("div","rt-m",[r.m,r.w].filter(Boolean).join(", ")));h.appendChild(av);h.appendChild(i);h.appendChild(el("span","rt-g","G"));c.appendChild(h);c.appendChild(el("div","rt-s","★★★★★"));c.appendChild(r.t?el("p","rt-t","“"+r.t+"”"):el("p","rt-t e","Rated 5 stars"));c.appendChild(el("div","rt-f","✓ Verified on Google"));return c}
+function draw(f){cur=f;row.textContent="";if(!T.offsetWidth){built=false;return}var L=R.filter(function(r){return f!="txt"||r.t});L.forEach(function(r){row.appendChild(mk(r))});var w=row.firstChild.getBoundingClientRect().width+14;W=w*L.length;for(var k=L.length;k*w<T.offsetWidth+W+w;k+=L.length)L.forEach(function(r){row.appendChild(mk(r))});off=0;built=true}
+function loop(t){var dt=Math.min((t-last)/1000,.1);last=t;if(T.offsetWidth&&!built)draw(cur);if(built){if(!drag&&!red&&t>resume)off-=V*dt;while(off<=-W)off+=W;while(off>0)off-=W;row.style.transform="translate3d("+off+"px,0,0)"}requestAnimationFrame(loop)}
+T.addEventListener("pointerdown",function(e){drag=true;sx=e.clientX;so=off;try{T.setPointerCapture(e.pointerId)}catch(x){}});
+T.addEventListener("pointermove",function(e){if(drag)off=so+e.clientX-sx});
+function up(){if(!drag)return;drag=false;resume=performance.now()+1200}
+T.addEventListener("pointerup",up);T.addEventListener("pointercancel",up);T.addEventListener("dragstart",function(e){e.preventDefault()});
+var lw=innerWidth;addEventListener("resize",function(){if(innerWidth!==lw){lw=innerWidth;built=false}});
+requestAnimationFrame(loop)})();

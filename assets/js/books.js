@@ -1,0 +1,21 @@
+(function(){var BK=[{"t":"The Owl Who Came for Christmas","i":["assets/images/m11.jpg","assets/images/m12.jpg","assets/images/m13.jpg","assets/images/m14.jpg"]},{"t":"Santa Claws","i":["assets/images/m15.jpg","assets/images/m16.jpg","assets/images/m17.jpg","assets/images/m18.jpg"]},{"t":"A History of the Unexplained","i":["assets/images/m19.jpg","assets/images/m20.jpg","assets/images/m21.jpg","assets/images/m22.jpg","assets/images/m23.jpg","assets/images/m24.jpg"]},{"t":"Fill in the Blanks","i":["assets/images/m25.jpg"]}];
+var T=document.getElementById("bkt"),R=document.getElementById("bkr"),off=0,W=1,V=26,G=16,drag=false,sx=0,so=0,mv=0,last=0,resume=0,built=false,red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function el(g,k,x){var e=document.createElement(g);if(k)e.className=k;if(x!=null)e.textContent=x;return e}
+function mk(b,n){var w=el("div","bkw"),c=el("div","bk"),bg=el("img","bg"),fg=el("img","fg");fg.src=b.i[0];fg.alt=b.t+" cover";fg.draggable=false;c.appendChild(fg);w.appendChild(c);w.appendChild(el("div","bkn",b.t));w.dataset.n=n;w.tabIndex=0;w.setAttribute("role","button");w.setAttribute("aria-label","Open "+b.t);return w}
+function build(){R.textContent="";if(!T.offsetWidth){built=false;return}BK.forEach(function(b,n){R.appendChild(mk(b,n))});var w=R.children[1].getBoundingClientRect().left-R.children[0].getBoundingClientRect().left;W=w*BK.length;for(var k=BK.length;k*w<T.offsetWidth+W+w;k+=BK.length)BK.forEach(function(b,n){R.appendChild(mk(b,n))});off=-W;built=true}
+function loop(t){var dt=Math.min((t-last)/1000,.1);last=t;if(T.offsetWidth&&!built)build();if(built){if(!drag&&!red&&t>resume&&LB.hidden)off+=V*dt;while(off>=0)off-=W;while(off<-W)off+=W;R.style.transform="translate3d("+off+"px,0,0)"}requestAnimationFrame(loop)}
+var LB=document.getElementById("lb2"),LI=document.getElementById("lb2i"),LT=document.getElementById("lb2t"),LC=document.getElementById("lb2c"),cb=0,cp=0,lx=null;
+function show(){var b=BK[cb];LI.src=b.i[cp];LI.alt=b.t+", page "+(cp+1);LT.textContent=b.t;LC.textContent=(cp+1)+" / "+b.i.length;var m=b.i.length<2;document.getElementById("lb2p").style.display=document.getElementById("lb2n").style.display=m?"none":""}
+function open(n){cb=n;cp=0;show();LB.hidden=false;document.documentElement.style.overflow="hidden";document.getElementById("lb2x").focus()}
+function close(){LB.hidden=true;document.documentElement.style.overflow="";resume=performance.now()+800}
+function step(d){var n=BK[cb].i.length;cp=(cp+d+n)%n;show()}
+document.getElementById("lb2x").onclick=close;document.getElementById("lb2p").onclick=function(){step(-1)};document.getElementById("lb2n").onclick=function(){step(1)};
+LB.addEventListener("click",function(e){if(e.target===LB||e.target.classList.contains("lb2-m"))close()});
+document.addEventListener("keydown",function(e){if(LB.hidden)return;if(e.key=="Escape")close();else if(e.key=="ArrowLeft")step(-1);else if(e.key=="ArrowRight")step(1)});
+var M=LB.querySelector(".lb2-m");M.addEventListener("pointerdown",function(e){lx=e.clientX});M.addEventListener("pointerup",function(e){if(lx==null)return;var d=e.clientX-lx;lx=null;if(Math.abs(d)>40&&BK[cb].i.length>1)step(d<0?1:-1)});M.addEventListener("pointercancel",function(){lx=null});
+T.addEventListener("pointerdown",function(e){drag=true;sx=e.clientX;so=off;mv=0;try{T.setPointerCapture(e.pointerId)}catch(x){}});
+T.addEventListener("pointermove",function(e){if(!drag)return;var d=e.clientX-sx;mv=Math.max(mv,Math.abs(d));off=so+d});
+function up(e){if(!drag)return;drag=false;resume=performance.now()+1200;if(e.type=="pointerup"&&mv<6){var x=document.elementFromPoint(e.clientX,e.clientY),c=x&&x.closest(".bkw");if(c)open(+c.dataset.n)}}
+T.addEventListener("pointerup",up);T.addEventListener("pointercancel",up);T.addEventListener("dragstart",function(e){e.preventDefault()});
+T.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){var c=e.target.closest&&e.target.closest(".bkw");if(c){e.preventDefault();open(+c.dataset.n)}}});
+var lw=innerWidth;addEventListener("resize",function(){if(innerWidth!==lw){lw=innerWidth;built=false}});requestAnimationFrame(loop)})();
