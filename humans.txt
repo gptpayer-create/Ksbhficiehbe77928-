@@ -1,0 +1,8 @@
+/* TEAM */
+Store: Storyteller Bookstore, Kolkata
+Contact: bookstorestoryteller@gmail.com
+
+/* SITE */
+URL: https://www.storytellerkol.com/
+Built with: HTML, CSS, JavaScript
+Last update: 2026-12-13
